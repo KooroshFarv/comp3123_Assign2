@@ -13,13 +13,19 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await API.post("/login", { email, password });
-      login(res.data.token);
-      navigate("/employees");
-    } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
-    }
+     try {
+    const res = await API.post("/login", { email, password });
+    login(res.data.token);
+    navigate("/employees");
+  } catch (err) {
+    console.log("LOGIN ERROR:", err); 
+    const msg =
+      err.response?.data?.message ||
+      err.message ||
+      "Login failed";
+    setError(msg);
+  }
+
   }
 
   return (

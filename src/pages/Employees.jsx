@@ -31,69 +31,72 @@ export default function Employees() {
 
   if (employeesQuery.isLoading) return <p>Loading...</p>;
 
-  return (
-    <div>
-      <header style={{ display: "flex", justifyContent: "space-between" }}>
-        <h2>Employees</h2>
-        <button onClick={logout}>Logout</button>
-      </header>
+ return (
+  <div className="employees-page">
 
-      <div className="filters">
-        <input
-          placeholder="Search by department"
-          value={department}
-          onChange={(e) => setDepartment(e.target.value)}
-        />
-        <input
-          placeholder="Search by position"
-          value={position}
-          onChange={(e) => setPosition(e.target.value)}
-        />
-      </div>
+   <header className="header">
+  <h2 className="page-title">Employees</h2>
+  <button className="logout-btn" onClick={logout}>Logout</button>
+</header>
 
-      <button onClick={() => navigate("/employees/add")}>
+    <div className="filters">
+      <input
+        placeholder="Search by department"
+        value={department}
+        onChange={(e) => setDepartment(e.target.value)}
+      />
+      <input
+        placeholder="Search by position"
+        value={position}
+        onChange={(e) => setPosition(e.target.value)}
+      />
+    <button className="add-btn" onClick={() => navigate("/employees/add")}>
         Add Employee
-      </button>
+    </button>
 
-      <table border="1" width="100%">
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Dept</th>
-            <th>Position</th>
-            <th />
-          </tr>
-        </thead>
-
-        <tbody>
-          {employeesQuery.data.map((emp) => (
-            <tr key={emp._id}>
-              <td>
-                {emp.profileImage && (
-                  <img
-                    src={`http://localhost:5000${emp.profileImage}`}
-                    alt=""
-                    width="50"
-                    height="50"
-                    style={{ borderRadius: "50%" }}
-                  />
-                )}
-              </td>
-              <td>{emp.name}</td>
-              <td>{emp.email}</td>
-              <td>{emp.department}</td>
-              <td>{emp.position}</td>
-              <td>
-                <button onClick={() => deleteMutation.mutate(emp._id)}>
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
-  );
+
+    <table className="emp-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Dept</th>
+          <th>Position</th>
+          <th />
+        </tr>
+      </thead>
+
+      <tbody>
+        {employeesQuery.data.map((emp) => (
+          <tr key={emp._id}>
+            <td>
+              {emp.profileImage && (
+                <img
+                  src={`http://localhost:8000${emp.profileImage}`}
+                  alt=""
+                  width="50"
+                  height="50"
+                  style={{ borderRadius: "50%" }}
+                />
+              )}
+            </td>
+            <td>{emp.name}</td>
+            <td>{emp.email}</td>
+            <td>{emp.department}</td>
+            <td>{emp.position}</td>
+            <td>
+              <button className="delete-btn" onClick={() => deleteMutation.mutate(emp._id)}>
+                Delete
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+  </div>
+);
+
 }

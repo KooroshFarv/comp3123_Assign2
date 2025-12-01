@@ -1,27 +1,27 @@
 import { createContext, useContext, useState } from "react";
 
+const AuthContext = createContext();
 
-const AuthContext = createContext()
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
-export const AuthProvider = ({children}) => {
-    const [token, setTokem] = useState(localStorage.getItem('token'))
+  const login = (t) => {
+    localStorage.setItem("token", t);   
+    setToken(t);          
+  };
 
-    const login = (t) => {
-        localStorage.getItem('token', t)
-        setTokem(t)
-    }
+  const logout = () => {
+    localStorage.removeItem("token");
+    setToken(null);
+  };
 
-    const logout = () => {
-        localStorage.removeItem('token')
-        setTokem(null)
-    }
-
-    return (
-        <AuthContext.Provider
-        value={{ token, isAuthenticated: !!token, login, logout }}>
-        {children}
-         </AuthContext.Provider>
-    )
-}
+  return (
+    <AuthContext.Provider
+      value={{ token, isAuthenticated: !!token, login, logout }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
 export const useAuth = () => useContext(AuthContext)
