@@ -12,7 +12,7 @@ export default function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await API.post("/signup", { email, password });
+      await API.post("/auth/signup", { email, password })
       setMsg("Signup successful!");
       setTimeout(() => navigate("/login"), 1000);
     } catch (err) {

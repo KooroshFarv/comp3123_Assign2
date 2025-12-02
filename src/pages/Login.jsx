@@ -14,7 +14,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
      try {
-    const res = await API.post("/login", { email, password });
+    const res = await API.post("/auth/login", { email, password })
     login(res.data.token);
     navigate("/employees");
   } catch (err) {
