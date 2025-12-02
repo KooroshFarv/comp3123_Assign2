@@ -29,33 +29,101 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-container">
-      <h2>Login</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div style={{
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  height: "100vh",
+  background: "#f4f4f4"
+}}>
+  <div style={{
+    width: "350px",
+    background: "white",
+    padding: "30px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+  }}>
+    
+    <h2 style={{
+      textAlign: "center",
+      marginBottom: "20px",
+      fontSize: "24px",
+      fontWeight: "600",
+      color: "#333"
+    }}>
+      Login
+    </h2>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
-        <button type="submit">Login</button>
-      </form>
-
-      <p>
-        No account? <Link to="/signup">Signup</Link>
+    {error && (
+      <p style={{ color: "red", textAlign: "center", marginBottom: "10px" }}>
+        {error}
       </p>
-    </div>
+    )}
+
+    <form onSubmit={handleSubmit}>
+
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+        style={{
+          width: "100%",
+          padding: "12px",
+          marginBottom: "15px",
+          borderRadius: "8px",
+          border: "1px solid #ccc",
+          fontSize: "15px"
+        }}
+      />
+
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+        style={{
+          width: "100%",
+          padding: "12px",
+          marginBottom: "20px",
+          borderRadius: "8px",
+          border: "1px solid #ccc",
+          fontSize: "15px"
+        }}
+      />
+
+      <button
+        type="submit"
+        style={{
+          width: "100%",
+          padding: "12px",
+          border: "none",
+          borderRadius: "8px",
+          background: "black",
+          color: "white",
+          fontSize: "16px",
+          fontWeight: "600",
+          cursor: "pointer"
+        }}>
+        Login
+      </button>
+    </form>
+
+    <p
+      style={{
+        textAlign: "center",
+        marginTop: "15px"
+      }}>
+      No account?{" "}
+      <Link to="/signup" style={{ color: "blue", fontWeight: "600" }}>
+        Signup
+      </Link>
+    </p>
+
+  </div>
+</div>
+
   )
 }

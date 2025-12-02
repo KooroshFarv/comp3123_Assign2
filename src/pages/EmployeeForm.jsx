@@ -26,7 +26,7 @@ export default function EmployeeForm() {
         .then((res) => {
           setEmployee(res.data);
           if (res.data.profileImage) {
-          setPreview(`https://comp3123-assign2-3.onrender.com/api${res.data.profileImage}`);
+          setPreview(`https://comp3123-assign2-3.onrender.com/api${res.data.profileImage}`)
             }
         })
         .catch(() => {})
@@ -48,7 +48,7 @@ export default function EmployeeForm() {
 
     const formData = new FormData();
     for (let key in employee) {
-      formData.append(key, employee[key]);
+      formData.append(key, employee[key])
     }
     if (file) formData.append("profileImage", file);
 

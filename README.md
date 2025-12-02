@@ -39,6 +39,10 @@ MongoDB :
 users
 employees
 
-Live Deployment
+Live Deployment :
+
+Front : https://comp3123assign2.vercel.app/login
+
+Backend : https://comp3123-assign2-3.onrender.com/api
 
 Github repo : https://github.com/KooroshFarv/comp3123_Assign2

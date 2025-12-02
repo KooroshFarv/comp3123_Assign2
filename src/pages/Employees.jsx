@@ -6,9 +6,8 @@ import API from "../api/axios";
 
 export default function Employees() {
   const { logout } = useAuth();
-  const queryClient = useQueryClient();
-
-  const [department, setDepartment] = useState("");
+  const queryClient = useQueryClient()
+  const [department, setDepartment] = useState("")
   const [position, setPosition] = useState("")
   const navigate = useNavigate()
 

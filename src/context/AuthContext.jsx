@@ -7,11 +7,11 @@ export const AuthProvider = ({ children }) => {
 
   const login = (t) => {
     localStorage.setItem("token", t);   
-    setToken(t);          
+    setToken(t)
   };
 
   const logout = () => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("token")
     setToken(null);
   };
 
