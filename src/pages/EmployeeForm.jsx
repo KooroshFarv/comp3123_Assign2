@@ -26,7 +26,7 @@ export default function EmployeeForm() {
         .then((res) => {
           setEmployee(res.data);
           if (res.data.profileImage) {
-            setPreview(`http://localhost:5000${res.data.profileImage}`);
+            setPreview(`https://comp3123-assign2-3.onrender.com${res.data.profileImage}`);
           }
         })
         .catch(() => {})

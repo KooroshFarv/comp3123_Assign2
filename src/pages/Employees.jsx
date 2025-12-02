@@ -74,7 +74,7 @@ export default function Employees() {
             <td>
               {emp.profileImage && (
                 <img
-                  src={`http://localhost:8000${emp.profileImage}`}
+                src={`https://comp3123-assign2-3.onrender.com${emp.profileImage}`}
                   alt=""
                   width="50"
                   height="50"
